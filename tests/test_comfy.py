@@ -167,6 +167,9 @@ def test_si_no_se_puede_apuntar_no_se_manda(tmp_path, monkeypatch):
 
 def test_comprobar_avisa_si_hay_poca_memoria(monkeypatch, capsys):
     monkeypatch.setattr(cli, "_cliente", lambda url: cliente(ComfyFalso()))
+    # Sin esto, en el PC de Santi leería el nvidia-smi real y el resultado
+    # dependería de la memoria libre en ese momento.
+    monkeypatch.setattr(cli, "vram_nvidia_smi", lambda: None)
     assert cli.main(["comprobar"]) == 0
     out = capsys.readouterr().out
     assert "RTX 5090" in out and "AVISO" in out and "Compi" in out
