@@ -170,3 +170,19 @@ def test_comprobar_avisa_si_hay_poca_memoria(monkeypatch, capsys):
     assert cli.main(["comprobar"]) == 0
     out = capsys.readouterr().out
     assert "RTX 5090" in out and "AVISO" in out and "Compi" in out
+
+
+def test_comprobar_usa_nvidia_smi_si_esta(monkeypatch, capsys):
+    """ComfyUI dice 10 GB libres, pero nvidia-smi ve 20 de 24 usados: manda nvidia-smi."""
+    monkeypatch.setattr(cli, "_cliente", lambda url: ClienteComfy(ComfyFalso()))
+    monkeypatch.setattr(cli, "vram_nvidia_smi", lambda: [(20.0, 24.0)])
+    assert cli.main(["comprobar"]) == 0
+    salida = capsys.readouterr().out
+    assert "4.0 GB libres" in salida and "nvidia-smi" in salida and "AVISO" in salida
+
+
+def test_comprobar_sin_nvidia_smi_usa_comfyui(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "_cliente", lambda url: ClienteComfy(ComfyFalso()))
+    monkeypatch.setattr(cli, "vram_nvidia_smi", lambda: None)
+    assert cli.main(["comprobar"]) == 0
+    assert "10.0 GB libres" in capsys.readouterr().out

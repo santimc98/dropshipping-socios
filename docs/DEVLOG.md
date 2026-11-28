@@ -4,6 +4,19 @@ Entradas nuevas arriba.
 
 ---
 
+## 2026-11-28 · Primer clip con Wan 2.2 5B ⏱️
+
+Plantilla `flujos/wan22_5b_imagen_a_video.json` (704×1280, 121 fotogramas
+a 24 fps = 5 s, 20 pasos). Primer clip, con la foto de una manta para
+colorear del socio: **643 s (10 min 43 s)** en la RTX 5090 Laptop de 24 GB
+con Compi parado, incluida la primera carga de los modelos. Hubo que
+actualizar el PyTorch de ComfyUI a 2.11 cu128 (el 2.7 cu126 no funciona en
+la serie 5000). Calidad: aparece una mano con rotulador sobre la manta,
+pero la manta se ve como una lámina pequeña y no llega a colorear; la foto
+de entrada con bordes de relleno no ayuda. `fabrica comprobar` ahora mide la
+VRAM con nvidia-smi: ComfyUI en WSL no ve lo que ocupa Ollama.
+Siguiente: probar Wan 2.2 14B (Apache 2.0) con la misma foto y comparar.
+
 ## 2026-11-28 · Cliente de ComfyUI y prueba de réplica 🎬
 
 `uv run fabrica comprobar` (versión y memoria libre de la tarjeta, con

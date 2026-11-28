@@ -18,6 +18,8 @@ import argparse
 import json
 import os
 import random
+import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,11 +43,41 @@ def _cliente(url: str) -> ClienteComfy:
     return ClienteComfy(TransporteHTTP(url))
 
 
+def vram_nvidia_smi() -> list[tuple[float, float]] | None:
+    """(GB usados, GB totales) por tarjeta según nvidia-smi, o None si no se puede.
+
+    ComfyUI en WSL no ve la memoria que ocupan OTROS programas (p. ej. el
+    modelo de Compi en Ollama) y dice que está libre. nvidia-smi sí la ve.
+    """
+    if not shutil.which("nvidia-smi"):
+        return None
+    try:
+        salida = subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used,memory.total",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=10, check=True).stdout
+        tarjetas = []
+        for linea in salida.strip().splitlines():
+            usados, total = (round(int(x) / 1024, 1) for x in linea.split(","))
+            tarjetas.append((usados, total))
+        return tarjetas
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
 def comprobar(args: argparse.Namespace) -> int:
     estado = _cliente(args.url).estado()
     print(f"ComfyUI {estado['version']} responde en {args.url}")
-    for t in estado["tarjetas"]:
-        print(f"- {t['nombre']}: {t['vram_libre_gb']} GB libres de {t['vram_total_gb']} GB")
+    smi = vram_nvidia_smi() or []
+    for i, t in enumerate(estado["tarjetas"]):
+        if i < len(smi):
+            usados, total = smi[i]
+            t["vram_libre_gb"] = round(total - usados, 1)
+            fuente = "según nvidia-smi"
+        else:
+            fuente = "según ComfyUI; puede no contar otros programas"
+        print(f"- {t['nombre']}: {t['vram_libre_gb']} GB libres de {t['vram_total_gb']} GB "
+              f"({fuente})")
         if t["vram_libre_gb"] < VRAM_AVISO_GB:
             print(f"  AVISO: menos de {VRAM_AVISO_GB} GB libres. ¿Está Compi usando la "
                   "tarjeta? El vídeo irá muy lento o fallará por falta de memoria.")
