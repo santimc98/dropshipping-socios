@@ -1,0 +1,71 @@
+{
+  "producto": "Manta para colorear, diseño de flores (blanco y negro), del socio",
+  "foto": "entrada/prueba/manta_flores_original.jpg",
+  "nota": "Estructura inspirada en la fórmula de los vídeos propios de Colormas (gancho + planos rápidos del producto en uso), sin copiar sus escenas. La manta siempre es la de la foto real. Estilo visual tomado de los vídeos de Colormas de los socios: manta polar suave, rotuladores en estuche transparente, salón beige cálido con lucecitas, tomas de móvil y punto de vista en primera persona.",
+  "planos": [
+    {
+      "id": "01_gancho_regalo",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. A young woman in red Christmas pajamas sits on a cozy sofa in a living room decorated for Christmas, with a lit Christmas tree and warm fairy lights in the background. She is pulling this blanket, neatly folded, out of an open gift box on her lap, with a delighted surprised smile. Full-frame vertical photo, no phone or device frame visible, realistic, natural warm light.",
+      "video": "The young woman lifts the folded black and white floral blanket out of the gift box and unfolds it in front of her, smiling with surprise and excitement. Warm Christmas living room, fairy lights twinkling, handheld camera, natural movement, realistic.",
+      "montaje": {
+        "desde_s": 0,
+        "duracion_s": 3.5
+      }
+    },
+    {
+      "id": "02_cama",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. The blanket is spread flat over a double bed in a cozy bedroom with warm string lights and a small Christmas wreath on the wall. Seen from slightly above at the foot of the bed. Full-frame vertical photo, no phone or device frame visible, realistic, soft warm light.",
+      "video": "Slow smooth camera glide over the black and white floral blanket spread on the bed, the fabric gently settling, warm string lights glowing softly in the background. Realistic, cozy, steady motion.",
+      "montaje": {
+        "desde_s": 0,
+        "duracion_s": 1.5
+      }
+    },
+    {
+      "id": "03_rotuladores",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. A clear plastic case of double-ended fabric markers with colorful caps lies on top of the blanket, and a hand is reaching in to pick a yellow marker. Close-up, top-down view. Full-frame vertical photo, no phone or device frame visible, realistic, warm indoor light.",
+      "video": "A hand picks a yellow fabric marker out of the clear plastic case of colorful fabric markers lying on the black and white floral blanket and pulls the cap off. Close-up, top-down, realistic hand movement, warm light.",
+      "montaje": {
+        "desde_s": 0.5,
+        "duracion_s": 1.5
+      }
+    },
+    {
+      "id": "04_pov_coloreando",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. First-person point of view: the blanket is draped over the viewer legs on a beige sofa, warm string lights on the wall behind, and the viewer hand is coloring one sunflower of the blanket with a yellow fabric marker; that sunflower is half colored in bright yellow while the rest stays black and white; two capped markers lie on the blanket. Full-frame vertical photo, no phone or device frame visible, realistic fabric texture.",
+      "video": "First-person point of view: the hand keeps coloring the sunflower petals on the fleece blanket over the legs with the yellow fabric marker, the bright yellow color spreading inside the white outlines, string lights glowing softly behind. Realistic, slow and satisfying motion.",
+      "montaje": {
+        "desde_s": 0,
+        "duracion_s": 2
+      }
+    },
+    {
+      "id": "05_sofa_te",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. A relaxed woman in a cozy knitted sweater sits on a sofa with the blanket over her legs, coloring a rose printed on the blanket itself with a pink fabric marker, drawing directly on the fabric, no paper; a cup of tea on the side table; a few flowers on the blanket are already colored. Christmas tree lights blurred in the background. Full-frame vertical photo, no phone or device frame visible, realistic.",
+      "video": "The woman calmly colors a rose on the blanket over her legs with a pink fabric marker, then looks up and smiles. Cozy living room, Christmas lights softly blurred behind, gentle handheld camera, realistic.",
+      "montaje": {
+        "desde_s": 3,
+        "duracion_s": 2
+      }
+    },
+    {
+      "id": "06_familia",
+      "imagen": "Keep the blanket from image 1 exactly the same: a soft plush fleece throw blanket with a black background and a white floral line-art pattern. A mother and two young children in matching Christmas pajamas lie on a living room rug around the spread blanket, each coloring different flowers printed on the blanket itself with fabric markers, drawing directly on the fabric, no paper and no sheets; several flowers are already colorful. Christmas tree and fireplace in the background. Full-frame vertical photo, no phone or device frame visible, realistic, warm light.",
+      "video": "The mother and two children happily color flowers on the blanket on the rug, the kids laughing and showing their colored flowers. Warm Christmas living room with fireplace, slow handheld camera, realistic.",
+      "montaje": {
+        "desde_s": 0,
+        "duracion_s": 1.5
+      }
+    },
+    {
+      "id": "07_terminada",
+      "imagen": "The same blanket from image 1, with exactly the same floral design, but now fully colored with bright vivid colors (yellow sunflowers, pink and red roses, purple and blue flowers, green leaves) on its black background, draped over the back of a sofa in a cozy Christmas living room. Full-frame vertical photo, no phone or device frame visible, realistic fabric texture, warm light.",
+      "video": "Slow camera push-in on the fully colored floral blanket draped over the sofa, vivid colors on the black background, Christmas lights twinkling behind. Realistic fabric texture, smooth motion.",
+      "montaje": {
+        "desde_s": 0,
+        "duracion_s": 2
+      }
+    }
+  ],
+  "montaje_nota": "Primer montaje (28-nov-2026): trozos de cada clip unidos con ffmpeg a 720x1280, 30 fps, 14 s, sin texto ni música (eso lo pondrá Remotion)."
+}
