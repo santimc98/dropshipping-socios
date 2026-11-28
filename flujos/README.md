@@ -38,3 +38,15 @@ hueco, el programa lo dice antes de mandar nada.
 ## Modelos que NO se usan
 
 - **HunyuanVideo**: su licencia excluye la Unión Europea.
+
+## Plantillas que hay
+
+| Fichero | Modelo | Qué hace | Tiempo medido (RTX 5090 Laptop 24 GB) |
+|---|---|---|---|
+| `wan22_5b_imagen_a_video.json` | Wan 2.2 5B (Apache 2.0) | foto → clip 704×1280, 5 s, 24 fps | ~11 min |
+| `wan22_14b_imagen_a_video.json` | Wan 2.2 14B fp8 + atajo de 4 pasos lightx2v (Apache 2.0) | foto → clip 720×1280, 5 s, 16 fps | ~12 min (con carga) |
+| `qwen_edit_2511_escena.json` | Qwen-Image-Edit 2511 fp8 + atajo de 4 pasos (Apache 2.0) | foto del producto + descripción → escena nueva 928×1664 | ~35 s |
+
+Los planos de cada producto (texto de la imagen y del vídeo) van en
+`planos/<producto>.json`. Las imágenes y clips generados van a `entrada/`
+y `salida/`, que nunca se suben a git.
