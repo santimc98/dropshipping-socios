@@ -4,6 +4,17 @@ Entradas nuevas arriba.
 
 ---
 
+## 2026-11-28 · Primer vídeo largo de la manta de flores 🌻
+
+Cadena completa en local: foto real de la manta → 7 escenas con
+Qwen-Image-Edit 2511 (~35 s cada una) → 7 clips de 5 s con Wan 2.2 14B
+(~11,5 min cada uno, ~1 h 20 min en total) → montaje de 14 s con los
+mejores trozos (`planos/manta_flores.json`). El estampado se mantiene en
+todos los planos y en el primer plano sí se colorea. Fallos vistos: la
+caja de rotuladores se deforma al final del plano 3 y en el 6 los niños
+tienen papeles. Falta: texto del gancho, música con licencia y etiqueta
+de IA al publicar.
+
 ## 2026-11-28 · Primer clip con Wan 2.2 5B ⏱️
 
 Plantilla `flujos/wan22_5b_imagen_a_video.json` (704×1280, 121 fotogramas
