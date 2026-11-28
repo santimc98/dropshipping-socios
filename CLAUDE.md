@@ -7,8 +7,8 @@ productos de todo tipo, tiendas Shopify y cuentas en redes por nicho)
 automatizan su proceso con agentes de IA:
 
 1. **Vídeo de producto**: la fábrica hace vídeos para TikTok, Instagram y
-   Facebook. ComfyUI (en el PC de Santi, GPU de 24 GB) genera los clips y
-   Remotion los monta con textos y precio.
+   Facebook. ComfyUI (en el PC de Santi, WSL, RTX 5090 de 32 GB) genera
+   los clips y Remotion los monta con textos y precio.
 2. **Webs por nicho**: tiendas Shopify generadas por agentes.
 3. **Búsqueda de productos**: qué se está haciendo viral y qué anuncia la
    competencia, solo con fuentes oficiales o de pago con permiso.
@@ -67,9 +67,20 @@ avanzados.**
   fuentes de productos solo oficiales o de pago; primero en local. Antes de
   automatizar con las cuentas de los socios, acuerdo de socios por escrito
   (dueño del código, vendedor ante la ley, reparto).
+- **28-nov-2026 · ComfyUI se usa desde el PC de Santi** (plan B): Remote
+  Control no deja usar carpetas de su PC desde la nube (app de Windows
+  6.28899.6, probado con una carpeta nueva). El código se escribe en la nube
+  y una sesión de Claude en su PC lo ejecuta contra ComfyUI
+  (`http://127.0.0.1:8188`). ComfyUI comparte la tarjeta con el modelo de
+  Compi: generar vídeo lo deja sin memoria. Nadie abre `~/.openclaw` salvo
+  la carpeta de modelos de ComfyUI (allí están las credenciales de Compi).
 
 ## Estado (28-nov-2026)
 
 - Esperando de los socios: 3-5 vídeos que les funcionaron, con las fotos del
   producto, y su gasto y ventas en anuncios.
-- Primera prueba: réplica a ciegas de esos vídeos con ComfyUI.
+- Primera prueba: réplica a ciegas de esos vídeos con ComfyUI
+  (`docs/PRUEBA-REPLICA.md`, por firmar). Primer producto: Colormas Blanket
+  (de los socios).
+- Hecho: `uv run fabrica` (cliente de ComfyUI). Falta la plantilla del flujo
+  de Wan 2.2 5B (`flujos/README.md`), que se exporta en el PC de Santi.
