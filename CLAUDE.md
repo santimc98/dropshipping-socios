@@ -7,7 +7,7 @@ productos de todo tipo, tiendas Shopify y cuentas en redes por nicho)
 automatizan su proceso con agentes de IA:
 
 1. **Vídeo de producto**: la fábrica hace vídeos para TikTok, Instagram y
-   Facebook. ComfyUI (en el PC de Santi, WSL, RTX 5090 de 32 GB) genera
+   Facebook. ComfyUI (en el PC de Santi, WSL, RTX 5090 Laptop de 24 GB) genera
    los clips y Remotion los monta con textos y precio.
 2. **Webs por nicho**: tiendas Shopify generadas por agentes.
 3. **Búsqueda de productos**: qué se está haciendo viral y qué anuncia la
